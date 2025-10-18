@@ -1,0 +1,6 @@
+- [ ] Download Manager
+	- Takes file url and makes DownloadTask (which would actually downlload the file)
+		- startDownload(url)
+		- pauseDownload(id)
+		- resumeDownload(id)
+		- statsu(id)
