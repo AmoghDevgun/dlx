@@ -1,18 +1,22 @@
 import axios from "axios";
 import downloadParts from "./DownloadPart";
 import Part from './interface';
-
+import { debugPort } from "process";
 
 export class DownloadTask {
     id: string;
     url: string;
     statusDownload: string;
     parts: Part[] = [];
+    dp: downloadParts;
+    abortController: AbortController;
 
     constructor(id: string, url: string, statusDownload: string) {
         this.id = id;
         this.url = url;
         this.statusDownload = statusDownload;
+        this.dp = new downloadParts(this.parts, this.url, this.id);
+        this.abortController = new AbortController();
     }
 
     async start(): Promise<void> {
@@ -45,8 +49,7 @@ export class DownloadTask {
                 console.log(this.parts[i]);
             }
             
-            const dp = new downloadParts(this.parts, this.url, this.id);
-            dp.download();
+            this.dp.download();
 
         }
         else
@@ -56,11 +59,16 @@ export class DownloadTask {
     }
 
     pause(): void {
-        console.log('pause')
+        this.abortController.abort();
     }
 
     resume(): void {
-        console.log('resume')
+        const partsToDownload = this.parts.filter(p => p.status !== "completed");
+        this.parts = partsToDownload;
+        for (let i = 0; i < this.parts.length; i++){
+                console.log(this.parts[i]);
+            }
+        this.dp.download();
     }
 
     stop(): void {
