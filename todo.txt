@@ -4,3 +4,14 @@
 		- pauseDownload(id)
 		- resumeDownload(id)
 		- statsu(id)
+	- add downloads.json for tracking
+
+
+Download Parts
+	Downloads a specific byte range using HTTP Range headers.
+
+	Streams data to disk as it arrives.
+
+	Reports progress to its parent DownloadTask.
+
+	Handles retry logic on network errors.

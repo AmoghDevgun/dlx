@@ -13,7 +13,8 @@ class DownloadManager {
         this.task = new DownloadTask(this.id, this.url, this.statusDownload);
     }
 
-    startDownload(url: string): void {
+    startDownload(id: string): void {
+        // add download url to list
         this.task.start();
     }
 
@@ -25,5 +26,25 @@ class DownloadManager {
         this.task.resume();
     }
 
+    stopDownload(id: string): void {
+        this.task.stop();
+    }
+
+    getId(): string {
+        return this.id;
+    }
+
 
 }
+
+const args = process.argv.slice(2);
+
+if (!args[0]) {
+    console.error("Please provide a URL!");
+    process.exit(1);
+}
+
+const manager = new DownloadManager(args[0]);
+const id1 = manager.getId();
+console.log(id1);
+manager.startDownload(id1);
